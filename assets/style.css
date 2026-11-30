@@ -593,3 +593,9 @@ main.wrap { padding-top: 1.25rem; padding-bottom: 3rem; width: 100%; }
   .join-recruit-table th, .join-recruit-table td { padding: 4px 0; border: 0; }
   .join-recruit-table td::before { content: attr(data-label); display: block; color: var(--accent); font-family: var(--font-head); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 }
+
+/* Milestone subtitle on multi-date events ("Applications open", "Submission deadline"...). */
+.event-milestone { margin: 0; color: #8a6a48; font: 700 .78rem/1.3 var(--font); letter-spacing: .02em; }
+.event-preview .event-milestone, .event-list-card .event-milestone, .event-preview-body > p.event-milestone { margin: -10px 0 12px; color: #8a6a48; font-size: .86rem; }
+.home-event-heading .event-milestone { margin: 0 0 4px; }
+.event-timeline b { color: var(--text); font-weight: 700; }

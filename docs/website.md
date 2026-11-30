@@ -53,7 +53,12 @@ Club page sections, in order: identity card + About; **Members & roles** (from `
       "post_url": "https://www.instagram.com/p/...",
       "club": "FISA",
       "ig_handle": "fisajmsb",
-      "image_url": "assets/events/DfhyzVEIstb.jpg"   // flyer copy, or null
+      "image_url": "assets/events/DfhyzVEIstb.jpg",  // flyer copy, or null
+      "milestones": [                     // [] (or missing) = single-date event
+        {"date_time": "2026-12-10", "label": "Applications open", "kind": "open"},
+        {"date_time": "2027-01-17T23:59", "label": "Submission deadline", "kind": "deadline"},
+        {"date_time": "2027-02-06", "label": "Final round", "kind": "attend"}
+      ]
     }
   ]
 }
@@ -64,6 +69,7 @@ Club page sections, in order: identity card + About; **Members & roles** (from `
 - `image_url` is shown on the event card; `null` shows the "Event image" placeholder. Only `https://` links or `assets/events/<code>.jpg` are accepted.
 - Firms and speakers are split on commas that are not inside parentheses and shown as chips.
 - Dates are shown in the visitor's local time zone, as written (no time zone conversion).
+- **Multi-date events** (Louis, 2026-11-30): an event with `milestones` shows as **one card per milestone** on the calendar, the list, the home page and club pages (`expandMilestones()` in `assets/app.js`). Every card has the same title, flyer and Instagram link, with the milestone label as a gold subtitle under the title ("Applications open", "Submission deadline", "Final round") and a "Timeline" line listing every step (the card's own step in bold). On the calendar the label starts the grey line under the title. The location shows only on `attend` steps. The home page "Coming up" and the club cards' "N upcoming events" count the event once, not once per milestone. Search also matches the milestone label.
 
 `clubs.json`: `name`, `short_name`, `ig_handle`, optional `full_name`, `quiz_tags`, `description` (club profile text). 22 clubs: the 19 official JMSB/CASA accounts plus JMIS and JMTL, which are independent clubs (Louis, Nov 18, 2026; not FISA subsidiaries), and QUARCC (Quantitative Research & Competitions Club, @quarcc.mtl), a Concordia-wide quant club added Nov 25, 2026. QUARCC is not a rename of JMTL: JMTL named a 2026-27 team in April 2026, so both stay (Louis, Nov 25, 2026). Graduate clubs (JMGSA, MBA Society, etc.) are excluded on purpose. All 22 clubs have a `description` (Nov 25, 2026; sources in `docs/club-descriptions.md`). When it's missing, the club page shows a "Club information is coming soon" line with the Instagram handle. Adding `description` doesn't affect the updater (it only reads `name` and `ig_handle`).
 
@@ -111,6 +117,7 @@ The repo is connected to the Cloudflare Pages project `jmsbclubs`. Every push to
 Note: for a file that doesn't exist, Cloudflare answers with the home page and HTTP 200, so optional data files (`assets/data/teams.json`, `recruitment*.json`) are loaded with `getOptionalJson()`, which treats anything that isn't valid JSON as missing.
 
 ## Changelog
+- 2026-11-30: Multi-date events: one card per milestone with a subtitle and a timeline line (see "Data it reads").
 - 2026-11-25: Join page turned off (not deleted) with the `JOIN_PAGE_ENABLED` flag in `assets/app.js`. Recruitment cards on club pages stay.
 - 2026-11-25: QUARCC (@quarcc.mtl) added as the 22nd club; JMTL kept.
 - 2026-11-25: All 22 clubs got a 2-3 sentence `description` in `clubs.json` (About card on club pages); sources in `docs/club-descriptions.md`.

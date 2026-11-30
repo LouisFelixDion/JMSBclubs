@@ -26,6 +26,7 @@ A local SQLite database, `db/events.db`, holding JMSB club events taken from Ins
 | club_id | Foreign key to `clubs.id` |
 | scraped_at | When the post was scraped |
 | series_id | Foreign key to `series.id`; empty for one-off events |
+| milestones | JSON list of the dated steps of a multi-date post, `[{date_time, label, kind}]` (`kind` = `open`, `deadline` or `attend`). `[]` for a single-date event. When set, `date_time` = the last step's date. See `docs/updater.md` "Multi-date posts". |
 
 **processed_posts**
 | Field | Notes |
@@ -135,3 +136,4 @@ This creates `db/events.db` if it doesn't exist. The updater (`docs/updater.md`)
 - 2026-11-17: Added `series` table and `events.series_id` (older databases get the column added automatically).
 - 2026-11-17: Added `team_rosters`, `team_members`, `roster_sources` (club exec teams).
 - 2026-11-18: Added `recruitments`, `recruitment_sources`, `recruitment_changes` (when clubs hire).
+- 2026-11-30: Added `events.milestones` (multi-date posts; older databases get the column added automatically).

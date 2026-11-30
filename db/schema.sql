@@ -22,7 +22,11 @@ CREATE TABLE IF NOT EXISTS events (
     post_url        TEXT NOT NULL UNIQUE,  -- dedupe key
     club_id         INTEGER NOT NULL REFERENCES clubs(id),
     scraped_at      TEXT NOT NULL,
-    series_id       INTEGER REFERENCES series(id)  -- NULL = one-off event
+    series_id       INTEGER REFERENCES series(id),  -- NULL = one-off event
+    -- Dated steps of a multi-date post, JSON list of {date_time, label, kind}, e.g.
+    -- [{"date_time":"2026-12-10","label":"Applications open","kind":"open"}, ...].
+    -- '[]' = single-date event. When set, date_time is the last step's date.
+    milestones      TEXT NOT NULL DEFAULT '[]'
 );
 
 -- Every post the updater has looked at, event or not, so Claude is never asked twice.

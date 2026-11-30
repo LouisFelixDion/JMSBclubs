@@ -58,6 +58,8 @@ def open_db():
     cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
     if "series_id" not in cols:
         conn.execute("ALTER TABLE events ADD COLUMN series_id INTEGER REFERENCES series(id)")
+    if "milestones" not in cols:
+        conn.execute("ALTER TABLE events ADD COLUMN milestones TEXT NOT NULL DEFAULT '[]'")
     for c in json.loads(CLUBS.read_text(encoding="utf-8")):
         conn.execute("INSERT OR IGNORE INTO clubs (name, ig_handle) VALUES (?, ?)",
                      (c["name"], c["ig_handle"].lower()))
@@ -112,18 +114,22 @@ def happened_before_post(event_dt, posted_at):
 
 
 def upcoming_events(conn, club_id, posted_at):
-    """The club's events that hadn't happened yet when this post went up."""
+    """The club's events that hadn't happened yet when this post went up.
+    (For a multi-date event, date_time is its last step, so it stays upcoming until then.)"""
     day = (posted_at or "")[:10] or "0000"
     return conn.execute(
-        f"SELECT id, {', '.join(FIELDS)} FROM events WHERE club_id=? "
+        f"SELECT id, {', '.join(FIELDS)}, milestones FROM events WHERE club_id=? "
         "AND (date_time='not shown' OR substr(date_time,1,10) >= ?) ORDER BY date_time",
         (club_id, day),
     ).fetchall()
 
 
 def describe(rows):
+    def steps(r):
+        ms = json.loads(r[len(FIELDS) + 1] or "[]") if len(r) > len(FIELDS) + 1 else []
+        return " | steps: " + "; ".join(f"{m['date_time']} {m['label']}" for m in ms) if ms else ""
     return "\n".join(
-        f"#{r[0]} | {r[1]} | {r[2]} | {r[3]} | firms: {r[5]} | speakers: {r[6]}" for r in rows
+        f"#{r[0]} | {r[1]} | {r[2]} | {r[3]} | firms: {r[5]} | speakers: {r[6]}{steps(r)}" for r in rows
     ) or "(none)"
 
 
@@ -159,6 +165,14 @@ def update_event(conn, event_id, ev, post_url):
     if notes:
         conn.execute(f"UPDATE events SET {', '.join(f + '=?' for f in FIELDS)} WHERE id=?",
                      [new[f] for f in FIELDS] + [event_id])
+    # Milestones: a newer post that lists the steps replaces the whole list (dates can move).
+    old_ms = conn.execute("SELECT milestones FROM events WHERE id=?", (event_id,)).fetchone()[0] or "[]"
+    new_ms = json.dumps(ev.get("milestones") or [], ensure_ascii=False)
+    if ev.get("milestones") and json.loads(new_ms) != json.loads(old_ms):
+        notes.append(f"milestones: {old_ms} -> {new_ms}")
+        conn.execute("INSERT INTO event_changes (event_id, field, old_value, new_value, post_url, changed_at) "
+                     "VALUES (?, ?, ?, ?, ?, ?)", (event_id, "milestones", old_ms, new_ms, post_url, now()))
+        conn.execute("UPDATE events SET milestones=? WHERE id=?", (new_ms, event_id))
     return notes
 
 
@@ -357,15 +371,17 @@ def process(conn, posts):
                 print(f"    same event as #{match}: " + ("; ".join(notes) if notes else "nothing new"))
             else:
                 cur = conn.execute(
-                    f"INSERT INTO events ({', '.join(FIELDS)}, post_url, club_id, scraped_at) "
-                    f"VALUES ({', '.join('?' * len(FIELDS))}, ?, ?, ?)",
-                    [ev[f] for f in FIELDS] + [p["url"], club_id, now()],
+                    f"INSERT INTO events ({', '.join(FIELDS)}, milestones, post_url, club_id, scraped_at) "
+                    f"VALUES ({', '.join('?' * len(FIELDS))}, ?, ?, ?, ?)",
+                    [ev[f] for f in FIELDS] + [json.dumps(ev.get("milestones") or [], ensure_ascii=False),
+                                               p["url"], club_id, now()],
                 )
                 match, role = cur.lastrowid, "created"
                 if flyer:
                     save_flyer(flyer, slug)
                 added += 1
-                print(f"    new event #{match}: {ev['event_name']} @ {ev['date_time']}")
+                print(f"    new event #{match}: {ev['event_name']} @ {ev['date_time']}"
+                      + (f" ({len(ev['milestones'])} milestones)" if ev.get("milestones") else ""))
             if tag_series(conn, match, club_id, ev):
                 print(f"    part of series: {ev['series_name']}")
             conn.execute("INSERT OR IGNORE INTO event_sources VALUES (?, ?, ?, ?, ?)",
@@ -394,15 +410,16 @@ def export(conn):
     """Write events.json. Events older than KEEP_PAST_MONTHS are left out of the site
     but stay in the database. Events with no known date are always kept."""
     rows = conn.execute(
-        f"SELECT e.id, {', '.join('e.' + f for f in FIELDS)}, e.post_url, c.name, c.ig_handle, s.name "
+        f"SELECT e.id, {', '.join('e.' + f for f in FIELDS)}, e.post_url, c.name, c.ig_handle, s.name, e.milestones "
         "FROM events e JOIN clubs c ON c.id = e.club_id LEFT JOIN series s ON s.id = e.series_id "
         "WHERE e.date_time = 'not shown' OR substr(e.date_time, 1, 10) >= ? "
         "ORDER BY e.date_time", (cutoff_day(),)
     ).fetchall()
-    keys = ["id"] + FIELDS + ["post_url", "club", "ig_handle", "series"]
+    keys = ["id"] + FIELDS + ["post_url", "club", "ig_handle", "series", "milestones"]
     events = []
     for r in rows:
         e = dict(zip(keys, r))
+        e["milestones"] = json.loads(e["milestones"] or "[]")  # [] = single-date event
         e["image_url"] = flyer_path(e["post_url"])
         e["sources"] = [
             {"post_url": u, "role": role, "posted_at": at}

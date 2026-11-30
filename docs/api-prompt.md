@@ -61,9 +61,20 @@ Reply with ONLY one JSON object, no prose, no code fences, with exactly these ke
   "location": string,
   "description": string, // one or two plain sentences
   "firms": string,       // every company involved or sponsoring, comma-separated. Read company LOGOS in the images too (sponsor reveals often only show logos).
-  "guest_speakers": string // names (and titles if shown), comma-separated
+  "guest_speakers": string, // names (and titles if shown), comma-separated
+  "milestones": [{{"date_time": string, "label": string, "kind": "open" or "deadline" or "attend" or "info"}}]
 }}
 Use the exact string "not shown" for anything the caption and images don't state. Do not guess.
+"milestones": list EVERY dated step when the post gives TWO OR MORE dates for the same event
+(e.g. "Dec 10: Applications open, Jan 17: Submission deadline, Jan 22: Finalists notified,
+Feb 6: Final round", or one session per day of a week-long event). One item per date, in date
+order, with "date_time" in the same ISO format as above and "label" = the step as the post words
+it, short (e.g. "Applications open", "Submission deadline", "Final round", "Day 2: Yoga").
+"kind" is "open" (applications/registration open), "deadline" (last day to apply/submit/register),
+"attend" (something students attend or take part in: a round, session, day of the event) or
+"info" (nothing for students to do: finalists notified, results announced, winners revealed).
+If the post gives only one date, set "milestones" to []. When milestones are given, "date_time"
+is the date of the LAST milestone whose kind is not "info".
 "post_type" is "event" when is_event is true, "team_roster" for a team-lineup post, "recruitment"
 for a call to join the club (see below), else "other". If is_event is false, set every other field to "not shown".
 ```
@@ -179,11 +190,12 @@ Each rule must be covered by the prompt or the pipeline code. Source run in brac
 - A post whose event date is before the post date is a recap: drop it. (rule 2026-11-17)
 - Never compute a date from a relative phrase ("100 days until JMUCC"). No written date = "not shown". [run 2]
 - Applications to a course or program run by a club (e.g. JMCC's COMM 299) are not club recruitment: treat as a registration event with the deadline as `date_time`. [run 2]
-- A post can list several dated activities (CASA Wellness Week: Tue, Wed, Thu). The current schema stores one event per post, with every day in the description. Decide if the API should return a list of events instead. [run 2]
+- A post can list several dated activities (CASA Wellness Week: Tue, Wed, Thu): one event with one `attend` milestone per day. [run 2; milestones added 2026-11-30]
 - Video posts: only the cover image is available. [run 1]
 - A post marked "CANCELLED" is not an event: drop it, or if the event already exists, flag it as cancelled (no cancelled status in the schema yet). [run 3]
-- A competition with several stages (qualifier online, campus final, world final) is one event per post, dated at its first stage, with the other stages in the description. Same open question as Wellness Week (list of events?). [run 3]
-- A carousel of sessions with different dates (JMAS Finals Tutorials: 4 courses, 3 dates): one event dated at the first session, every session in the description. [run 4]
+- A competition with several stages (qualifier online, campus final, world final) is one event with one milestone per stage. [run 3; milestones added 2026-11-30]
+- A carousel of sessions with different dates (JMAS Finals Tutorials: 4 courses, 3 dates): one event, one `attend` milestone per session (label = the course). [run 4; milestones added 2026-11-30]
+- A timeline with several dates (FISA x JMIS NSPC: applications open, submission deadline, finalists notified, final round): one event with milestones. Keep `open`, `deadline` and `attend` steps; `info` steps ("Finalists notified", "Winners announced") are dropped by the code (`clean_milestones()`). `date_time` = the last kept step. Only one date in the post = `milestones: []`. (Louis, 2026-11-30)
 - A new club's first scrape includes old posts: keep past events (the site hides them after 4 months), drop research/analysis and club-intro posts. [run 3]
 
 ### Matching posts to existing events

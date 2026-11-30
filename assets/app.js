@@ -158,6 +158,14 @@
     const speakers = splitList(event.guest_speakers);
     const postUrl = safeUrl(event.post_url);
     const title = esc(has(event.event_name) ? event.event_name : "Untitled event");
+    const milestone = event._milestone ? `<p class="event-milestone">${esc(event._milestone)}</p>` : "";
+    const timeline = event._milestones?.length > 1
+      ? `<p class="event-preview-detail event-timeline"><strong>Timeline:</strong> ${event._milestones.map((m) => {
+          const d = parseDate(m.date_time);
+          const text = `${MONTHS_LONG[d.getMonth()].slice(0, 3)} ${d.getDate()}: ${m.label}`;
+          return m.date_time === event.date_time ? `<b>${esc(text)}</b>` : esc(text);
+        }).join(" · ")}</p>`
+      : "";
     const clubLogo = club ? logoHtml(club, "event-preview-club-logo") : `<span class="event-preview-club-logo"><span class="initials">${esc(initials(shortClubName))}</span></span>`;
     const clubHandle = club?.ig_handle || event.ig_handle;
     const linkedClubLogo = clubHandle
@@ -177,6 +185,7 @@
       <div class="event-preview-mobile-heading">
         ${clubLabel}
         <h3>${title}</h3>
+        ${milestone}
       </div>
       <div class="event-preview-media">
         ${image ? `<img src="${esc(image)}" alt="Event post for ${esc(event.event_name)}">` : `<div class="event-preview-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg><span>Event image</span></div>`}
@@ -184,6 +193,7 @@
       <div class="event-preview-body">
         ${clubLabel}
         <h3>${title}</h3>
+        ${milestone}
         <div class="event-preview-facts">
           ${date ? `<span>${HOME_EVENT_ICONS.calendar}${esc(fmtDay(date))}</span>` : ""}
           ${date?.hasTime ? `<span>${HOME_EVENT_ICONS.clock}${esc(fmtTime(date))}</span>` : ""}
@@ -192,6 +202,7 @@
         ${has(event.description) ? `<p class="event-preview-description">${esc(event.description)}</p>` : ""}
         ${firms.length ? `<p class="event-preview-detail"><strong>Firms:</strong> ${firms.map(esc).join(", ")}</p>` : ""}
         ${speakers.length ? `<p class="event-preview-detail"><strong>Speakers:</strong> ${speakers.map(esc).join(", ")}</p>` : ""}
+        ${timeline}
       </div>
       <div class="event-preview-actions">
         ${compact ? `<button type="button" class="event-preview-more" data-open-full-event="${event._previewId}" hidden>See more</button>` : ""}
@@ -220,6 +231,7 @@
           </a>
           <div class="home-event-heading">
             <h3>${esc(has(e.event_name) ? e.event_name : "Untitled event")}</h3>
+            ${e._milestone ? `<p class="event-milestone">${esc(e._milestone)}</p>` : ""}
             <a class="club-link" href="#club/${encodeURIComponent(e.ig_handle)}">${esc(clubName)}</a>
           </div>
         </div>
@@ -243,7 +255,7 @@
       if (state.clubFilters !== null && !state.clubFilters.includes(e.ig_handle)) return false;
       if (state.typeFilters !== null && !state.typeFilters.includes(e._eventType)) return false;
       if (!q) return true;
-      return [e.event_name, e.club, e.description, e.firms, e.guest_speakers, e.location].join(" ").toLowerCase().includes(q);
+      return [e.event_name, e._milestone, e.club, e.description, e.firms, e.guest_speakers, e.location].join(" ").toLowerCase().includes(q);
     });
   }
 
@@ -298,11 +310,11 @@
     const club = state.clubs.find((item) => item.ig_handle === event.ig_handle);
     const shortName = club?.short_name || club?.name || event.club;
     const time = event._date?.hasTime ? fmtTime(event._date) : "";
-    return `<button type="button" class="calendar-event${extraClass ? ` ${extraClass}` : ""}" data-day="${key}" data-event-preview="${event._previewId}" title="${esc(event.event_name)}">
+    return `<button type="button" class="calendar-event${extraClass ? ` ${extraClass}` : ""}" data-day="${key}" data-event-preview="${event._previewId}" title="${esc(event.event_name)}${event._milestone ? ` · ${esc(event._milestone)}` : ""}">
       ${club ? logoHtml(club, "calendar-event-logo") : `<span class="calendar-event-logo"><span class="initials">${esc(initials(shortName))}</span></span>`}
       <span class="calendar-event-copy">
         <span class="calendar-event-title">${esc(event.event_name)}</span>
-        <span class="calendar-event-meta">${esc(shortName)}${time ? ` · ${esc(time)}` : ""}</span>
+        <span class="calendar-event-meta">${event._milestone ? `${esc(event._milestone)} · ` : ""}${esc(shortName)}${time ? ` · ${esc(time)}` : ""}</span>
       </span>
     </button>`;
   }
@@ -536,7 +548,7 @@
   function renderHome() {
     renderHomeCarousel();
     const today = startOfToday();
-    const next = state.events.filter((e) => e._date && e._date >= today).slice(0, 3);
+    const next = uniqueEvents(state.events.filter((e) => e._date && e._date >= today)).slice(0, 3);
     const homeEvents = $("#home-events");
     homeEvents.innerHTML = next.length
       ? next.map(homeEventCard).join("")
@@ -546,7 +558,7 @@
   // ---------- rendering: clubs ----------
   function upcomingCount(handle) {
     const today = startOfToday();
-    return state.events.filter((e) => e.ig_handle === handle && (!e._date || e._date >= today)).length;
+    return uniqueEvents(state.events.filter((e) => e.ig_handle === handle && (!e._date || e._date >= today))).length;
   }
 
   function renderClubs() {
@@ -1155,6 +1167,29 @@
   // Past events stay visible for up to 4 months (the updater drops older ones too; this is a safety net).
   const PAST_MONTHS = 4;
 
+  // A multi-date post (e.g. "Dec 10: Applications open, Jan 17: Submission deadline, Feb 6: Final round")
+  // is one event with a milestones list. Show one card per milestone: same title, flyer and link,
+  // with the milestone label as a subtitle. Events without milestones are unchanged.
+  function expandMilestones(events) {
+    return events.flatMap((e) => {
+      const steps = Array.isArray(e.milestones) ? e.milestones.filter((m) => m && parseDate(m.date_time) && has(m.label)) : [];
+      if (!steps.length) return [e];
+      // The location belongs to steps students attend; "Applications open" has no place.
+      return steps.map((m) => ({ ...e, date_time: m.date_time, location: m.kind === "attend" ? e.location : "not shown", _milestone: m.label.trim(), _milestones: steps }));
+    });
+  }
+
+  // Count each event once, even when it shows as several milestone cards.
+  const uniqueEvents = (events) => {
+    const seen = new Set();
+    return events.filter((e) => {
+      const key = e.id ?? e.post_url ?? e._previewId;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+
   async function init() {
     const now = new Date();
     state.month = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -1194,7 +1229,7 @@
       const data = !params.has("sample") && !(loadedData.events || []).length
         ? await getJson("sample-events.json")
         : loadedData;
-      state.events = (data.events || [])
+      state.events = expandMilestones(data.events || [])
         .map((e, index) => ({ ...e, ig_handle: (e.ig_handle || "").toLowerCase(), _date: parseDate(e.date_time), _eventType: eventTypeFor(e), _previewId: index }))
         .filter((e) => !e._date || e._date >= cutoff)
         .sort((a, b) => (a._date && b._date ? a._date - b._date : a._date ? -1 : b._date ? 1 : 0));
