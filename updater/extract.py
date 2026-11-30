@@ -56,9 +56,20 @@ Reply with ONLY one JSON object, no prose, no code fences, with exactly these ke
   "location": string,
   "description": string, // one or two plain sentences
   "firms": string,       // every company involved or sponsoring, comma-separated. Read company LOGOS in the images too (sponsor reveals often only show logos).
-  "guest_speakers": string // names (and titles if shown), comma-separated
+  "guest_speakers": string, // names (and titles if shown), comma-separated
+  "milestones": [{{"date_time": string, "label": string, "kind": "open" or "deadline" or "attend" or "info"}}]
 }}
 Use the exact string "not shown" for anything the caption and images don't state. Do not guess.
+"milestones": list EVERY dated step when the post gives TWO OR MORE dates for the same event
+(e.g. "Dec 10: Applications open, Jan 17: Submission deadline, Jan 22: Finalists notified,
+Feb 6: Final round", or one session per day of a week-long event). One item per date, in date
+order, with "date_time" in the same ISO format as above and "label" = the step as the post words
+it, short (e.g. "Applications open", "Submission deadline", "Final round", "Day 2: Yoga").
+"kind" is "open" (applications/registration open), "deadline" (last day to apply/submit/register),
+"attend" (something students attend or take part in: a round, session, day of the event) or
+"info" (nothing for students to do: finalists notified, results announced, winners revealed).
+If the post gives only one date, set "milestones" to []. When milestones are given, "date_time"
+is the date of the LAST milestone whose kind is not "info".
 "post_type" is "event" when is_event is true, "team_roster" for a team-lineup post, "recruitment"
 for a call to join the club (see below), else "other". If is_event is false, set every other field to "not shown"."""
 
@@ -230,6 +241,7 @@ def extract_event(caption, club, posted_at, image_path=None, get_extra_images=No
               "series_cadence": full["series_cadence"] if full["series_cadence"] != "not shown" else first["series_cadence"]}
     for f in FIELDS:
         merged[f] = full[f] if full[f] != "not shown" else first[f]
+    merged["milestones"] = full["milestones"] or first["milestones"]
     return merged
 
 
@@ -302,4 +314,31 @@ def clean(data):
         v = data.get(f)
         v = str(v).strip() if v not in (None, "") else ""
         out[f] = v or "not shown"
+    out["milestones"] = clean_milestones(data.get("milestones")) if out["is_event"] else []
+    if out["milestones"]:
+        out["date_time"] = out["milestones"][-1]["date_time"]  # the event's main date = its last step
     return out
+
+
+MILESTONE_KINDS = ("open", "deadline", "attend")  # "info" steps (finalists notified...) are dropped
+
+
+def clean_milestones(items):
+    """Keep the dated steps students act on or attend, sorted by date. Steps of kind "info"
+    and items without a valid ISO date are dropped. Returns [] unless the post had 2+ dates."""
+    if not isinstance(items, list) or len(items) < 2:
+        return []
+    out, seen = [], set()
+    for m in items:
+        if not isinstance(m, dict):
+            continue
+        dt = str(m.get("date_time") or "").strip()
+        label = str(m.get("label") or "").strip()
+        kind = str(m.get("kind") or "").strip().lower()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?", dt) or not label or kind not in MILESTONE_KINDS:
+            continue
+        if (dt, label.lower()) in seen:
+            continue
+        seen.add((dt, label.lower()))
+        out.append({"date_time": dt, "label": label, "kind": kind})
+    return sorted(out, key=lambda m: m["date_time"])

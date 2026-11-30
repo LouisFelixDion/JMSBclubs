@@ -78,15 +78,20 @@
    "posted_at": "2026-11-30T17:54:50Z",
    "type": "sidecar",
    "decision": "event",
-   "reason": "Collab post with jmis.ca; owner fisajmsb. Multi-stage: dated at first stage (applications open).",
+   "reason": "Collab post with jmis.ca; owner fisajmsb. Multi-date: milestones (finalists notified dropped, info step); date_time = final round. Converted to milestones Nov 30 (PR #20).",
    "event": {
     "event_name": "JMIS x FISA National Stock Pitch Competition",
     "event_type": "competition",
-    "date_time": "2026-12-10",
-    "location": "John Molson School of Business (final round, in person)",
+    "date_time": "2027-02-06",
+    "location": "John Molson School of Business",
     "description": "National stock pitch competition run by JMIS and FISA, teams of 2-4, $6,000 in prizes. Applications open Dec 10; submission deadline Jan 17, 11:59 PM; finalists notified Jan 22; final round Feb 6, in person at JMSB.",
     "firms": "not shown",
-    "guest_speakers": "not shown"
+    "guest_speakers": "not shown",
+    "milestones": [
+     {"date_time": "2026-12-10", "label": "Applications open", "kind": "open"},
+     {"date_time": "2027-01-17T23:59", "label": "Submission deadline", "kind": "deadline"},
+     {"date_time": "2027-02-06", "label": "Final round", "kind": "attend"}
+    ]
    }
   },
   {

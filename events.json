@@ -1928,28 +1928,6 @@
       ]
     },
     {
-      "id": 77,
-      "event_name": "JMIS x FISA National Stock Pitch Competition",
-      "event_type": "competition",
-      "date_time": "2026-12-10",
-      "location": "John Molson School of Business (final round, in person)",
-      "description": "National stock pitch competition run by JMIS and FISA, teams of 2-4, $6,000 in prizes. Applications open Dec 10; submission deadline Jan 17, 11:59 PM; finalists notified Jan 22; final round Feb 6, in person at JMSB.",
-      "firms": "not shown",
-      "guest_speakers": "not shown",
-      "post_url": "https://www.instagram.com/p/DgX_STZIEOq/",
-      "club": "FISA",
-      "ig_handle": "fisajmsb",
-      "series": null,
-      "image_url": "assets/events/DgX_STZIEOq.jpg",
-      "sources": [
-        {
-          "post_url": "https://www.instagram.com/p/DgX_STZIEOq/",
-          "role": "created",
-          "posted_at": "2026-11-30T17:54:50Z"
-        }
-      ]
-    },
-    {
       "id": 62,
       "event_name": "8REWSKI 2027: JMSB Ski Trip to Mont-Sainte-Anne",
       "event_type": "social-community",
@@ -1968,6 +1946,45 @@
           "post_url": "https://www.instagram.com/p/Df7kQyRBqWA/",
           "role": "created",
           "posted_at": "2026-11-19T17:00:13Z"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "event_name": "JMIS x FISA National Stock Pitch Competition",
+      "event_type": "competition",
+      "date_time": "2027-02-06",
+      "location": "John Molson School of Business",
+      "description": "National stock pitch competition run by JMIS and FISA, teams of 2-4, $6,000 in prizes. Applications open Dec 10; submission deadline Jan 17, 11:59 PM; finalists notified Jan 22; final round Feb 6, in person at JMSB.",
+      "firms": "not shown",
+      "guest_speakers": "not shown",
+      "post_url": "https://www.instagram.com/p/DgX_STZIEOq/",
+      "club": "FISA",
+      "ig_handle": "fisajmsb",
+      "series": null,
+      "image_url": "assets/events/DgX_STZIEOq.jpg",
+      "sources": [
+        {
+          "post_url": "https://www.instagram.com/p/DgX_STZIEOq/",
+          "role": "created",
+          "posted_at": "2026-11-30T17:54:50Z"
+        }
+      ],
+      "milestones": [
+        {
+          "date_time": "2026-12-10",
+          "label": "Applications open",
+          "kind": "open"
+        },
+        {
+          "date_time": "2027-01-17T23:59",
+          "label": "Submission deadline",
+          "kind": "deadline"
+        },
+        {
+          "date_time": "2027-02-06",
+          "label": "Final round",
+          "kind": "attend"
         }
       ]
     },
