@@ -196,6 +196,9 @@ Each rule must be covered by the prompt or the pipeline code. Source run in brac
 - A competition with several stages (qualifier online, campus final, world final) is one event with one milestone per stage. [run 3; milestones added 2026-11-30]
 - A carousel of sessions with different dates (JMAS Finals Tutorials: 4 courses, 3 dates): one event, one `attend` milestone per session (label = the course). [run 4; milestones added 2026-11-30]
 - A timeline with several dates (FISA x JMIS NSPC: applications open, submission deadline, finalists notified, final round): one event with milestones. Keep `open`, `deadline` and `attend` steps; `info` steps ("Finalists notified", "Winners announced") are dropped by the code (`clean_milestones()`). `date_time` = the last kept step. Only one date in the post = `milestones: []`. (Louis, 2026-11-30)
+- A relative date in the caption ("this Wednesday") is resolved from the post date (posted Mon Nov 30 → Wed Dec 2); check it against the flyer, which usually has the full date, time and room. [run 5]
+- A "sold out" notice for an existing event adds no field: drop it (no status field yet). [run 5]
+- A carousel where each slide is one session (CASA Final Review Sessions: 6 courses, 3 dates, rooms and Zoom): one event, one `attend` milestone per session (label = the course). Was stored as a single event before milestones existed. The cover slide only lists course codes; the dates are on the other slides. [run 5]
 - A new club's first scrape includes old posts: keep past events (the site hides them after 4 months), drop research/analysis and club-intro posts. [run 3]
 
 ### Matching posts to existing events
@@ -230,3 +233,4 @@ Each rule must be covered by the prompt or the pipeline code. Source run in brac
 - Run 2, 2026-11-24: posts since Nov 18, 34 posts: 5 new events, 6 updates, 3 roster updates, 11 dropped.
 - Run 3, 2026-11-25: per-club cursors + QUARCC first 10 posts, 23 posts: 8 new events, 4 updates (CREC panels), JMMA roster (6 posts), 7 dropped.
 - Run 4, 2026-11-26: refresh, 6 posts: 1 new event, 1 update, 4 dropped (pinned old posts, podcast, results recap).
+- Run 5, 2026-11-30: refresh, 12 posts: 3 new events, 2 updates (CREC panels), 7 dropped (recaps, competition results, sold-out notice).

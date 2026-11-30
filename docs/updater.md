@@ -95,6 +95,7 @@ The first real data (Nov 18, 2026: last 10 posts of each of the 21 clubs, 201 po
 - 2026-11-24: posts since Nov 18 (`updater/backfill/scrape_2026-11-24.json`, Apify dataset goYKwmpJVnoj9C21x, about $0.10). 34 new posts: 5 new events, 6 events updated, 3 roster updates (Enactus, JIC, JMCC), 11 dropped. 66 events total. Rules learned: `docs/api-prompt.md`.
 - 2026-11-25: first refresh run with per-club cursors (`updater/backfill/scrape_2026-11-25.json`, 23 Apify runs, about $0.12) + QUARCC's first 10 posts. 23 new posts: 8 new events (7 QUARCC, 1 FISA), CREC conference updated 4 times (panel speakers and firms), JMMA roster +3 members, 7 dropped. 73 events on the site (QUARCC's April event is past the 4-month window).
 - 2026-11-26: refresh run 4 (`updater/backfill/scrape_2026-11-26.json`, 22 Apify runs, about $0.07). 6 new posts: 1 new event (JMAS Finals Tutorials), 1 update (JMSM conference schedule), 4 dropped. 74 events.
+- 2026-11-30: refresh run 5 (`updater/backfill/scrape_2026-11-30.json`, 22 Apify runs, about $0.07). 12 new posts: 3 new events (CASA Final Review Sessions, JMIS x FISA National Stock Pitch Competition, JMIS Speaker Series: Bank of America), CREC conference updated twice (panels 5 and 6), 7 dropped (recaps, results, sold-out notice). 77 events.
 - Next run: starts from `updater/state/last_posts.json`.
 
 ## Cost

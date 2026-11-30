@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-26T20:22:01Z",
+  "updated_at": "2026-11-30T19:57:32Z",
   "events": [
     {
       "id": 1,
@@ -1789,8 +1789,8 @@
       "date_time": "2026-11-28T09:00",
       "location": "The Ritz-Carlton Montreal",
       "description": "CREC's flagship conference: six panels on real estate financing, development, investments and market trends, ending with a networking cocktail. Business professional.",
-      "firms": "PMML, VA Capital, National Bank of Canada, CMLS Financial, Peakhill Capital, Bertone, Broccolini, Rosefellow, G2S2 Capital, Groupe Society, Avison Young, Colliers, Oberfeld Snowcap, TRIMONT, Cain Lamarre, Summit Property Management, Pandora Self-Storage, CBRE",
-      "guest_speakers": "Christian Pomerleau (Managing Partner, Mortgage Brokerage, PMML; moderator), Oussama Atbi (First EVP, VA Capital), François Morin (Director, Commercial Banking, Real Estate Financing, National Bank of Canada), Jeffrey Medeiros (AVP, Real Estate Finance, CMLS Financial), Noah Friedman (Senior Associate, Credit Investments, Peakhill Capital), Elisa Migliara (Head of Talent & Culture, Bertone; moderator), Riccardo Cogo (Director of Investments, Broccolini), Brian Banks (Director of Construction, Rosefellow), Sam Armoyan (VP, G2S2 Capital), Julien Cheaib (VP Investments & Development, Groupe Society), Patrick Laurin (President, Quebec, Avison Young; moderator), Thierry Samlal (Principal Partner, PMML), Kevin Marshall (Managing Director, Colliers), David Klaiman (Managing Director, Oberfeld Snowcap), Peter Mouhteros (Partner, TRIMONT), Roudine Ishak (Lawyer, Cain Lamarre; moderator), Tristan Pungartnik (CEO, Summit Property Management), Yacine Bouda (VP, PMML), Robert M. Vineberg (President, Pandora Self-Storage), Jasmin Demers (Commercial Real Estate Broker, CBRE)",
+      "firms": "PMML, VA Capital, National Bank of Canada, CMLS Financial, Peakhill Capital, Bertone, Broccolini, Rosefellow, G2S2 Capital, Groupe Society, Avison Young, Colliers, Oberfeld Snowcap, TRIMONT, Cain Lamarre, Summit Property Management, Pandora Self-Storage, CBRE, Plaza REIT, Laurier Capital, LEYAD, Claridge Immobilier, Espace Montréal",
+      "guest_speakers": "Christian Pomerleau (Managing Partner, Mortgage Brokerage, PMML; moderator), Oussama Atbi (First EVP, VA Capital), François Morin (Director, Commercial Banking, Real Estate Financing, National Bank of Canada), Jeffrey Medeiros (AVP, Real Estate Finance, CMLS Financial), Noah Friedman (Senior Associate, Credit Investments, Peakhill Capital), Elisa Migliara (Head of Talent & Culture, Bertone; moderator), Riccardo Cogo (Director of Investments, Broccolini), Brian Banks (Director of Construction, Rosefellow), Sam Armoyan (VP, G2S2 Capital), Julien Cheaib (VP Investments & Development, Groupe Society), Patrick Laurin (President, Quebec, Avison Young; moderator), Thierry Samlal (Principal Partner, PMML), Kevin Marshall (Managing Director, Colliers), David Klaiman (Managing Director, Oberfeld Snowcap), Peter Mouhteros (Partner, TRIMONT), Roudine Ishak (Lawyer, Cain Lamarre; moderator), Tristan Pungartnik (CEO, Summit Property Management), Yacine Bouda (VP, PMML), Robert M. Vineberg (President, Pandora Self-Storage), Jasmin Demers (Commercial Real Estate Broker, CBRE), Michel Deslauriers (Senior Lecturer, Concordia; moderator), Joseph Panetta (Plaza REIT), Guillaume Jacob (Laurier Capital), Eli Erdstein (LEYAD), Denis Houle (Claridge Immobilier), Axel Monsaingeon (Espace Montréal; moderator), Patrice Ménard (PMML), Jeffrey Soliman (VA Capital), Sam Tsoumas (Rosefellow), Michael Bertone (Bertone)",
       "post_url": "https://www.instagram.com/p/DfiVC4oESTI/",
       "club": "Concordia Real Estate Club",
       "ig_handle": "concordiarealestateclub",
@@ -1826,6 +1826,16 @@
           "post_url": "https://www.instagram.com/p/DgLdUP7FWDu/",
           "role": "update",
           "posted_at": "2026-11-25T21:07:07Z"
+        },
+        {
+          "post_url": "https://www.instagram.com/p/DgOUZd-ERW0/",
+          "role": "update",
+          "posted_at": "2026-11-26T23:46:55Z"
+        },
+        {
+          "post_url": "https://www.instagram.com/p/DgOVk91kYkM/",
+          "role": "update",
+          "posted_at": "2026-11-26T23:57:13Z"
         }
       ]
     },
@@ -1852,6 +1862,50 @@
       ]
     },
     {
+      "id": 78,
+      "event_name": "Speaker Series: Bank of America (Investment Banking)",
+      "event_type": "speaker-series",
+      "date_time": "2026-12-02T20:30",
+      "location": "MB 3.210",
+      "description": "Bank of America's Montreal Investment Banking team on the industry and career paths in investment banking, followed by networking. 8:30-10:00 PM.",
+      "firms": "Bank of America",
+      "guest_speakers": "not shown",
+      "post_url": "https://www.instagram.com/p/DgYHGiPBJj9/",
+      "club": "JMIS",
+      "ig_handle": "jmis.ca",
+      "series": "Speaker Series",
+      "image_url": "assets/events/DgYHGiPBJj9.jpg",
+      "sources": [
+        {
+          "post_url": "https://www.instagram.com/p/DgYHGiPBJj9/",
+          "role": "created",
+          "posted_at": "2026-11-30T19:08:15Z"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "event_name": "CASA Final Review Sessions",
+      "event_type": "workshop",
+      "date_time": "2026-12-05T10:00",
+      "location": "MB S2.210, MB 1.210 and Zoom (link in CASA bio)",
+      "description": "Final exam review sessions for six core courses: COMM 214 (Nicolas) Dec 5, 10 AM-2 PM, MB S2.210; COMM 217 (Dereck) Dec 5, 2:15-6:15 PM, MB 1.210; COMM 225 (Samuel) Dec 5, 11 AM-3 PM, Zoom; COMM 309 (Hanut) Dec 5, 4-8 PM, Zoom; COMM 221 (Lucy) Dec 6, 10 AM-2 PM, MB S2.210, and Dec 13, 10 AM-2 PM, Zoom; COMM 305 (Matthew) Dec 6, 1-5 PM, MB 1.210.",
+      "firms": "not shown",
+      "guest_speakers": "not shown",
+      "post_url": "https://www.instagram.com/p/DgQhdOKG-O3/",
+      "club": "CASA JMSB",
+      "ig_handle": "casajmsb",
+      "series": null,
+      "image_url": "assets/events/DgQhdOKG-O3.jpg",
+      "sources": [
+        {
+          "post_url": "https://www.instagram.com/p/DgQhdOKG-O3/",
+          "role": "created",
+          "posted_at": "2026-11-27T20:19:30Z"
+        }
+      ]
+    },
+    {
       "id": 66,
       "event_name": "COMM 299 Applications (JMCC Elective)",
       "event_type": "club-recruiting",
@@ -1870,6 +1924,28 @@
           "post_url": "https://www.instagram.com/p/DgF8oKwxemM/",
           "role": "created",
           "posted_at": "2026-11-23T17:45:22Z"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "event_name": "JMIS x FISA National Stock Pitch Competition",
+      "event_type": "competition",
+      "date_time": "2026-12-10",
+      "location": "John Molson School of Business (final round, in person)",
+      "description": "National stock pitch competition run by JMIS and FISA, teams of 2-4, $6,000 in prizes. Applications open Dec 10; submission deadline Jan 17, 11:59 PM; finalists notified Jan 22; final round Feb 6, in person at JMSB.",
+      "firms": "not shown",
+      "guest_speakers": "not shown",
+      "post_url": "https://www.instagram.com/p/DgX_STZIEOq/",
+      "club": "FISA",
+      "ig_handle": "fisajmsb",
+      "series": null,
+      "image_url": "assets/events/DgX_STZIEOq.jpg",
+      "sources": [
+        {
+          "post_url": "https://www.instagram.com/p/DgX_STZIEOq/",
+          "role": "created",
+          "posted_at": "2026-11-30T17:54:50Z"
         }
       ]
     },
