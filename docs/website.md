@@ -23,7 +23,7 @@ The site is one page; the URL hash picks the view.
 | URL | Shows |
 |---|---|
 | `#home` (default) | Landing page. Hero: full-width JMSB building photo (`assets/img/jmsb-building.jpg`) with dark overlay, headline, "Find Your Club" (→ `#clubs`) and "See Calendar" (→ `#events/month`) buttons, and a white bar with a looping club logo carousel. Below: next 3 upcoming events |
-| `#events` | Upcoming events. List (grouped by day) or Month grid. Search box + club filter. "Show past events" toggle. Events with no date go under "Date to be announced" |
+| `#events` | Upcoming events. List (grouped by day) or Month grid. Search box + club filter. "Show past events" toggle. Events with no date go under "Date to be announced" until 21 days after their newest post |
 | `#events/month` | Events, opened on the month grid |
 | `#clubs` | Grid of all clubs with their number of upcoming events |
 | `#club/<ig_handle>` | One club: name, Instagram link, profile text (hidden until written), its upcoming events |
@@ -66,6 +66,7 @@ Club page sections, in order: identity card + About; **Members & roles** (from `
 
 - Any field equal to `not shown` is hidden.
 - Past events are kept for 4 months (Louis, 2026-11-17). The updater drops older ones from `events.json`; the site also hides anything older than 4 months as a safety net (`PAST_MONTHS` in `assets/app.js`). They show on the month calendar and with "Show past events".
+- **Undated events expire** (Louis, 2026-12-01): an event with no date (`date_time` = `not shown`) stops showing everywhere (club pages, Events list, calendar, home) 21 days after its newest post (latest `sources[].posted_at`; a re-post resets the clock). Reason: CREC "From Site to Skyline" (posted Oct 20, no date anywhere in the post) was still listed as upcoming 6 weeks later. Change the window with `UNDATED_DAYS` in `assets/app.js`.
 - `image_url` is shown on the event card; `null` shows the "Event image" placeholder. Only `https://` links or `assets/events/<code>.jpg` are accepted.
 - Firms and speakers are split on commas that are not inside parentheses and shown as chips.
 - Dates are shown in the visitor's local time zone, as written (no time zone conversion).
@@ -136,6 +137,7 @@ Note: for a file that doesn't exist, Cloudflare answers with the home page and H
 - 2026-11-17: Hero copy changed, top line removed; "Find Your Club" is gold with white text, white with red text on hover.
 - 2026-11-17: Logo bar taller and slower; photo continues under it and fades to white; home page background white.
 - 2026-11-17: Past events older than 4 months are hidden.
+- 2026-12-01: Undated events hidden 21 days after their newest post.
 - 2026-11-17: Hero: "This week" cards replaced by a looping club logo carousel; "Coming up" events back below the hero. Colors changed to the JMSB logo red and gold.
 - 2026-11-17: Hero redone (option A from the design canvas): full-width photo, "This week" cards in the hero, club grid below.
 - 2026-11-17: Removed the yellow "sample data" banner.
