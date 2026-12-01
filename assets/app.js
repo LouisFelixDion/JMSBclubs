@@ -1166,6 +1166,13 @@
 
   // Past events stay visible for up to 4 months (the updater drops older ones too; this is a safety net).
   const PAST_MONTHS = 4;
+  // Events with no date stop showing this many days after their newest post (Louis, 2026-12-01).
+  const UNDATED_DAYS = 21;
+  const undatedFresh = (e) => {
+    const posted = (e.sources || []).map((s) => Date.parse(s.posted_at)).filter((t) => !isNaN(t));
+    if (!posted.length) return true;
+    return Date.now() - Math.max(...posted) <= UNDATED_DAYS * 86400000;
+  };
 
   // A multi-date post (e.g. "Dec 10: Applications open, Jan 17: Submission deadline, Feb 6: Final round")
   // is one event with a milestones list. Show one card per milestone: same title, flyer and link,
@@ -1231,7 +1238,7 @@
         : loadedData;
       state.events = expandMilestones(data.events || [])
         .map((e, index) => ({ ...e, ig_handle: (e.ig_handle || "").toLowerCase(), _date: parseDate(e.date_time), _eventType: eventTypeFor(e), _previewId: index }))
-        .filter((e) => !e._date || e._date >= cutoff)
+        .filter((e) => (e._date ? e._date >= cutoff : undatedFresh(e)))
         .sort((a, b) => (a._date && b._date ? a._date - b._date : a._date ? -1 : b._date ? 1 : 0));
     } catch (err) {
       console.error(err);

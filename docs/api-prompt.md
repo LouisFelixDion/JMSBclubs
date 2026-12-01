@@ -200,6 +200,7 @@ Each rule must be covered by the prompt or the pipeline code. Source run in brac
 - A "sold out" notice for an existing event adds no field: drop it (no status field yet). [run 5]
 - A carousel where each slide is one session (CASA Final Review Sessions: 6 courses, 3 dates, rooms and Zoom): one event, one `attend` milestone per session (label = the course). Was stored as a single event before milestones existed. The cover slide only lists course codes; the dates are on the other slides. [run 5]
 - A new club's first scrape includes old posts: keep past events (the site hides them after 4 months), drop research/analysis and club-intro posts. [run 3]
+- Speaker/panel reveal posts often give no date (CREC "From Site to Skyline", Enactus ID8 speaker posts): keep `date_time` "not shown", never guess. The site hides undated events 21 days after their newest post. [Dec 1 fix]
 
 ### Matching posts to existing events
 - Clubs post several times about the same event (announcement, sponsor reveal, speakers, last call): update, never duplicate. [run 1]
